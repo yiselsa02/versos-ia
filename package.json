@@ -1,0 +1,31 @@
+{
+  "name": "versos-ia",
+  "version": "1.0.0",
+  "description": "Generador de versos y audios mediante inteligencia artificial",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yiselsa02/versos-ia.git"
+  },
+  "keywords": [
+  "inteligencia-artificial",
+  "versos",
+  "poesia",
+  "nodejs",
+  "audio"
+],
+"author": "yiselsa02",
+"license": "MIT", 
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/yiselsa02/versos-ia/issues"
+  },
+  "homepage": "https://github.com/yiselsa02/versos-ia#readme",
+  "dependencies": {
+    "object-hash": "^3.0.0"
+  }
+}
