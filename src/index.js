@@ -1,29 +1,48 @@
 
-import { crearMundo, guardarMundo } from './mundo.js';
+import {
+    crearMundo,
+    guardarMundo,
+    leerMundo
+} from './mundo.js';
 
-const argumentos = process.argv.slice(2);
+import { escribirVerso } from './verso.js';
 
-try {
-    console.log('\nPASO 1: Validando los argumentos...');
+async function main() {
 
-    console.log('PASO 2: Creando el objeto del mundo...');
-    const mundo = crearMundo(argumentos);
+    const argumentos = process.argv.slice(2);
 
-    console.log('PASO 3: Guardando el archivo JSON...');
-    const ruta = guardarMundo(mundo);
+    try {
+        // Carga las variables del archivo .env
+        process.loadEnvFile();
 
-    console.log('\n¡Mundo creado correctamente!');
-    console.log(`Archivo guardado en: ${ruta}`);
-    console.log('\nDatos del mundo:');
-    console.log(JSON.stringify(mundo, null, 2));
+        console.log('\nPASO 1: Validando los argumentos...');
 
-} catch (error) {
-    console.error(`\nNo se pudo crear el mundo: ${error.message}`);
+        console.log('PASO 2: Creando el objeto del mundo...');
+        const mundo = crearMundo(argumentos);
 
-    console.error('\nEjemplo de uso:');
-    console.error(
-        'npm start -- "Una noche especial" "Bosque mágico" amor paz alegría'
-    );
+        console.log('PASO 3: Guardando el archivo JSON...');
+        const ruta = guardarMundo(mundo);
 
-    process.exitCode = 1;
+        console.log('PASO 4: Leyendo nuevamente el archivo JSON...');
+        const mundoGuardado = leerMundo(ruta);
+
+        console.log('PASO 5: Solicitando el verso al modelo de texto...');
+        const verso = await escribirVerso(mundoGuardado);
+
+        console.log('\n¡Verso generado correctamente!');
+        console.log('\n' + verso);
+        console.log(`\nArchivo guardado en: versos/mundo_${mundoGuardado.id}.txt`);
+
+    } catch (error) {
+        console.error(`\nNo se pudo completar el proceso: ${error.message}`);
+
+        console.error('\nEjemplo de uso:');
+        console.error(
+            'npm start -- "Una noche especial" "Bosque mágico" amor paz alegría'
+        );
+
+        process.exitCode = 1;
+    }
 }
+
+await main();
