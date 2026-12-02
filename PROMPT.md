@@ -67,3 +67,29 @@ Durante las pruebas utilicé intencionalmente una API Key incorrecta de Groq par
 El programa mostró un mensaje indicando que la clave no era válida.
 
 Lo solucioné restaurando la API Key correcta y ejecutando nuevamente el proyecto. Después de eso volvió a funcionar.
+
+## Preguntas de reflexión
+
+**1. ¿Por qué el `id` se calcula sin la fecha? ¿Qué pasaría si la incluyeras?**
+
+Porque así el programa puede reconocer el mismo mundo aunque lo creemos otro día. Si incluyéramos la fecha, el ID cambiaría y no podría reutilizar los archivos anteriores.
+
+**2. ¿Por qué el idioma del verso debe coincidir con el idioma de la voz?**
+
+Porque si los idiomas no coinciden, la voz puede pronunciar algunas palabras de forma extraña. Por eso es mejor usar el mismo idioma para el verso y el audio.
+
+**3. ¿Qué diferencia hay entre la respuesta JSON de texto y los bytes del audio? ¿Qué es base64?**
+
+El JSON contiene información en forma de texto. En cambio, los bytes del audio son los datos que permiten guardar y reproducir el sonido. Base64 es una forma de representar esos datos usando texto.
+
+**4. ¿Qué pasaría si guardáramos el audio usando `utf-8`? ¿Por qué?**
+
+El audio podría dañarse porque no es un texto normal. Por eso debemos guardar sus bytes directamente, sin convertirlos a UTF-8.
+
+**5. ¿Qué pasos consumen la cuota gratuita y cómo podemos evitar repetirlos?**
+
+Generar el verso con Groq y crear el audio con Cloudflare consumen cuota. Podemos evitar repetir esas solicitudes guardando los resultados y reutilizándolos cuando ya existen.
+
+**6. Si utilizaste IA, ¿qué fue lo más difícil de pedir y qué tuviste que corregir?**
+
+Lo más difícil fue explicar bien lo que necesitaba para que el proyecto quedara completo y fácil de entender. Tuve que aclarar varias veces que quería trabajar paso a paso y usar código sencillo. También revisé las respuestas y probé el funcionamiento del programa.
