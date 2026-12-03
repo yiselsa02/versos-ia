@@ -1,4 +1,3 @@
-
 // Genera el audio utilizando el servicio de voz
 export async function generarVoz(verso) {
 
@@ -19,8 +18,10 @@ export async function generarVoz(verso) {
 
     // Comprueba si la petición fue exitosa
     if (!respuesta.ok) {
+        const detalle = await respuesta.text();
+
         throw new Error(
-            `Error al generar el audio: ${respuesta.status}`
+            `Error al generar el audio: ${respuesta.status}. ${detalle}`
         );
     }
 

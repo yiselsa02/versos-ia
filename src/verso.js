@@ -57,7 +57,7 @@ Responde únicamente con el verso.
     // Recorta el verso si supera los 200 caracteres
     if (verso.length > 200) {
         const posicionSalto = verso.lastIndexOf('\n', 200);
-
+        // Si hay un salto de línea antes del límite, recorta hasta allí; si no, recorta a 200 caracteres
         if (posicionSalto !== -1) {
             verso = verso.slice(0, posicionSalto);
         } else {
